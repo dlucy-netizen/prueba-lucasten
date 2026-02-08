@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista-Lucasten | Ingeniería e Integración</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%); }
+        .nav-blur { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); }
+        
+        /* LOGOS NAVEGACIÓN - Forzados */
+        .logo-main-vista { height: 55px !important; width: 140px !important; background: url('logo-vista.png') no-repeat center; background-size: contain; }
+        .logo-main-lucasten { height: 40px !important; width: 160px !important; background: url('logo-lucasten.png') no-repeat center; background-size: contain; }
+
+        /* CARRUSEL DE MARCAS - UNIFICACIÓN TOTAL POR BACKGROUND */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-200px * 14)); }
+        }
+        
+        .slider-container { width: 100%; overflow: hidden; background: white; padding: 60px 0; border-bottom: 1px solid #f1f5f9; }
+        .slide-track { display: flex; width: calc(200px * 28); animation: scroll 40s linear infinite; }
+        
+        /* CADA CELDA DEL CARRUSEL */
+        .slide {
+            width: 200px !important;
+            height: 40px !important;
+            flex-shrink: 0;
+            margin: 0 20px;
+            filter: grayscale(100%);
+            opacity: 0.5;
+            transition: 0.3s;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-size: contain !important; /* ESTO HACE QUE TODOS MIDAN LO MISMO */
+        }
+        .slide:hover { filter: grayscale(0%); opacity: 1; transform: scale(1.1); }
+
+        /* ASIGNACIÓN DE IMÁGENES AL CARRUSEL */
+        .l-lg { background-image: url('logo-lg.png'); }
+        .l-hik { background-image: url('logo-hikvision.png'); }
+        .l-dah { background-image: url('logo-dahua.png'); }
+        .l-han { background-image: url('logo-hanwha.png'); }
+        .l-for { background-image: url('logo-fortinet.png'); }
+        .l-sie { background-image: url('logo-siemon.png'); }
+        .l-pan { background-image: url('logo-panduit.png'); }
+        .l-rui { background-image: url('logo-ruijie.png'); }
+        .l-ubi { background-image: url('logo-ubiquiti.png'); }
+        .l-sal { background-image: url('logo-salto.png'); }
+        .l-hub { background-image: url('logo-hubbell.png'); }
+        .l-apc { background-image: url('logo-apc.png'); }
+        .l-que { background-image: url('logo-quest.png'); }
+
+        @media (max-width: 768px) {
+            .logo-main-vista { height: 40px !important; width: 100px !important; }
+            .logo-main-lucasten { height: 30px !important; width: 120px !important; }
+            .slide { width: 140px !important; height: 30px !important; margin: 0 10px; }
+            .slide-track { width: calc(140px * 28); }
+            @keyframes scroll { 100% { transform: translateX(calc(-140px * 14)); } }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 font-sans overflow-x-hidden">
+
+    <nav class="nav-blur sticky top-0 z-50 border-b border-slate-200">
+        <div class="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4 md:gap-8">
+                <div class="logo-main-vista"></div>
+                <div class="hidden md:block h-8 w-[1px] bg-slate-300"></div>
+                <div class="logo-main-lucasten"></div>
+            </div>
+            <a href="#contacto" class="bg-blue-600 text-white px-4 py-2 rounded text-[10px] md:text-xs font-bold uppercase tracking-widest hover:bg-blue-700 transition">Contacto</a>
+        </div>
+    </nav>
+
+    <header class="hero-gradient text-white py-20 md:py-32 px-6 text-center md:text-left">
+        <div class="container mx-auto max-w-5xl">
+            <h1 class="text-3xl md:text-6xl font-light leading-tight mb-8">Tecnología de <span class="font-bold text-blue-400">Baja Obsolescencia</span> y Alta Rentabilidad.</h1>
+            <p class="text-lg md:text-xl text-blue-100 mb-12 max-w-3xl font-light">Proyectos de integración punto a punto diseñados para ejecutarse por fases, adaptándonos a su flujo de caja e inversión.</p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#soluciones" class="bg-white text-blue-900 px-8 py-4 rounded font-bold shadow-lg text-center">Explorar Soluciones</a>
+                <a href="#contacto" class="border border-white/30 text-white px-8 py-4 rounded font-bold text-center">Evaluación Técnica</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-white py-12">
+        <div class="container mx-auto px-6 mb-8 text-center">
+            <h3 class="text-[10px] font-bold text-blue-600 uppercase tracking-[3px] mb-3">Aliados Tecnológicos</h3>
+            <p class="max-w-2xl mx-auto text-slate-500 text-sm font-light">Infraestructura respaldada por estándares internacionales y los principales proveedores de la industria.</p>
+        </div>
+        <div class="slider-container">
+            <div class="slide-track">
+                <div class="slide l-lg"></div><div class="slide l-hik"></div><div class="slide l-dah"></div><div class="slide l-han"></div><div class="slide l-for"></div><div class="slide l-sie"></div><div class="slide l-pan"></div><div class="slide l-rui"></div><div class="slide l-ubi"></div><div class="slide l-sal"></div><div class="slide l-hub"></div><div class="slide l-apc"></div><div class="slide l-que"></div>
+                <div class="slide l-lg"></div><div class="slide l-hik"></div><div class="slide l-dah"></div><div class="slide l-han"></div><div class="slide l-for"></div><div class="slide l-sie"></div><div class="slide l-pan"></div><div class="slide l-rui"></div><div class="slide l-ubi"></div><div class="slide l-sal"></div><div class="slide l-hub"></div><div class="slide l-apc"></div><div class="slide l-que"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="soluciones" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <h3 class="text-center text-3xl font-bold mb-16">Integración de Punto a Punto</h3>
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="text-left">
+                    <i class="fas fa-server text-blue-600 text-3xl mb-6 block"></i>
+                    <h4 class="font-bold mb-2">Infraestructura Crítica</h4>
+                    <p class="text-slate-500 text-sm">Data Centers bajo norma TIA-942 con eficiencia térmica.</p>
+                </div>
+                <div class="text-left">
+                    <i class="fas fa-video text-blue-600 text-3xl mb-6 block"></i>
+                    <h4 class="font-bold mb-2">Seguridad Unificada</h4>
+                    <p class="text-slate-500 text-sm">CCTV con analítica y acceso biométrico avanzado.</p>
+                </div>
+                <div class="text-left">
+                    <i class="fas fa-network-wired text-blue-600 text-3xl mb-6 block"></i>
+                    <h4 class="font-bold mb-2">Conectividad</h4>
+                    <p class="text-slate-500 text-sm">WiFi de alta densidad y cableado certificado.</p>
+                </div>
+                <div class="text-left">
+                    <i class="fas fa-tv text-blue-600 text-3xl mb-6 block"></i>
+                    <h4 class="font-bold mb-2">Sistemas Visuales</h4>
+                    <p class="text-slate-500 text-sm">Video Walls y soluciones Hospitality TV.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl bg-slate-50 p-10 rounded-3xl border border-slate-200">
+            <h3 class="text-center text-2xl font-bold mb-8">Hablemos de su proyecto</h3>
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input type="text" placeholder="Nombre" class="p-3 border rounded">
+                <input type="email" placeholder="Email Corporativo" class="p-3 border rounded">
+                <textarea placeholder="Mensaje" class="p-3 border rounded md:col-span-2" rows="3"></textarea>
+                <button class="bg-blue-600 text-white font-bold py-4 rounded md:col-span-2 uppercase text-sm tracking-widest shadow-lg">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-white text-center border-t border-slate-100">
+        <div class="flex justify-center items-center gap-6 opacity-40 grayscale mb-6">
+            <div class="logo-main-vista" style="height: 30px !important;"></div>
+            <div class="logo-main-lucasten" style="height: 25px !important;"></div>
+        </div>
+        <p class="text-slate-400 text-[10px] tracking-[4px]">© 2026 VISTA-LUCASTEN</p>
+    </footer>
+
+</body>
+</html>
